@@ -1,13 +1,23 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root {
+  --green: #00d54b;
+  --black: #000;
+  --white: #fff;
+  --bg-light: #f8f6f6;
+  --gray-policy-dark: #b6b6b6;
+  --gray-policy-light: #606060;
+
+  --font-wide: 'Agrandir', 'Archivo', sans-serif;
+  --font-body: 'Mulish', sans-serif;
+
+  --design-width: 1366px;
+  --radius-store: 7px;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }

@@ -1,38 +1,252 @@
-.App {
-  text-align: center;
+.section { overflow: hidden; }
+.section--hero, .section--boost { background: var(--black); color: var(--white); }
+.section--payments { background: var(--bg-light); color: var(--black); }
+.section--banking, .section--investing { background: var(--green); color: var(--black); }
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: var(--design-width);
+  height: var(--height);
+  zoom: var(--scale, 1);
 }
 
-.App-logo {
-  height: 40vmin;
+.art {
+  position: absolute;
+  display: block;
+  max-width: none;
+  object-fit: cover;
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+
+.hero__header, .footer, .copy, .investing__text {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__header {
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  padding: 19px 62.5px 0 60px;
+}
+.hero__logo img, .hero__arrow img, .store img, .footer__socials img { display: block; }
+
+.hero__menu {
+  display: flex;
+  justify-content: space-between;
+  width: 766px;
+  margin: 15px 0 0 210px;
+  font: 800 12px/18px var(--font-wide);
+  font-stretch: 125%;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.hero__menu a { color: inherit; text-decoration: none; }
+.hero__menu a:hover { color: var(--green); }
+
+.hero__eye {
+  display: grid;
+  place-items: start;
+  width: 64px;
+  height: 36px;
+  margin: 6px 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.hero__eye img { grid-area: 1 / 1; }
+.hero__eye .hero__eye-ball { margin-left: 1.5px; }
+
+.hero__word {
+  position: absolute;
+  inset: 0;
+  width: var(--design-width);
+  height: 692px;
+  pointer-events: none;
+  fill: var(--white);
+  font: 900 193px var(--font-wide);
+  font-stretch: 125%;
+}
+
+.hero__pillar { box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); }
+
+.hero__arrow {
+  grid-area: 1 / 2;
+  justify-self: start;
+  margin: 18px 0 0 253px;
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: 360px 358px 363px 1fr 126px;
+  align-items: start;
+  width: 1243px;
+  height: 65px;
+  margin-top: auto;
+}
+.section--hero .footer { margin: auto 0 17px 60px; }
+.section--investing .footer { margin: auto 0 5px 61px; }
+
+.footer__stores { grid-area: 1 / 1; display: flex; gap: 20px; margin-top: 8px; }
+
+.store {
+  box-sizing: border-box;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  justify-content: space-between;
+  width: 170px;
+  height: 50px;
+  padding: 0 12px;
+  border: 1px solid;
+  border-radius: var(--radius-store);
+  font: 800 12px/18px var(--font-wide);
+  font-stretch: 125%;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.store--apple { padding: 0 25px; }
+.footer--dark .store { background: var(--black); border-color: var(--white); color: var(--white); }
+.footer--light .store { background: var(--white); border-color: var(--black); color: var(--black); }
+.store:hover { border-color: var(--green) !important; }
+
+.footer__policy {
+  grid-area: 1 / 3;
+  margin: 0;
+  font: 700 10px/13px var(--font-body);
+}
+.footer--dark .footer__policy { color: var(--gray-policy-dark); }
+.footer--light .footer__policy { color: var(--gray-policy-light); }
+
+.footer__socials {
+  grid-area: 1 / 5;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 21px;
 }
 
-.App-link {
-  color: #61dafb;
+.copy h2, .copy h3, .investing__title {
+  margin: 0;
+  font: 900 40px/40px var(--font-wide);
+  font-stretch: 125%;
+}
+.copy h3 { font-size: 22px; }
+.copy p br { display: inline; }
+.copy p {
+  margin: 0;
+  font: 400 16px/22px var(--font-body);
+  letter-spacing: 0.3px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.copy--payments { width: 352px; margin: 234px 0 0 237px; }
+.copy--payments h2 { color: var(--green); margin-bottom: 13px; }
+.copy--banking { width: 323px; margin: 313px 0 0 225px; }
+.copy--banking h2 { color: var(--white); margin-bottom: 13px; }
+.copy--boost { width: 336px; margin: 226px 0 0 211px; }
+.copy--boost h2 { color: var(--green); margin-bottom: 14px; }
+
+.investing__floor {
+  position: absolute;
+  left: -244px;
+  top: 452px;
+  width: 2336px;
+  height: 496px;
+  overflow: hidden;
+  background: var(--white);
+}
+.investing__text {
+  display: grid;
+  grid-template-columns: 352px 336px;
+  column-gap: 496px;
+  row-gap: 117px;
+  margin: 131px 0 0 95px;
+}
+.investing__title {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-left: 459px;
+  color: var(--white);
+}
+.copy--stocks h3, .copy--bitcoin h3 { margin-bottom: 8px; }
+
+@media (max-width: 767px) {
+  .section { display: flex; flex-direction: column; align-items: center; }
+  .stage { flex-shrink: 0; }
+
+  .hero__header, .copy, .section .footer, .investing__text {
+    zoom: calc(1 / var(--scale, 1));
   }
-  to {
-    transform: rotate(360deg);
+    .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: calc(var(--height) + (var(--text, 0px) + var(--below, 0px)) / var(--scale, 1));
   }
+  .stage > .art, .hero__word, .investing__floor, .hero__phone {
+    margin-top: calc(var(--text, 0px) / var(--scale, 1));
+  }
+  .section--hero { --text: 90px; --below: 240px; }
+  .section--payments, .section--banking { --text: 190px; }
+  .section--boost { --text: 270px; }
+  .section--investing { --text: 500px; --below: 250px; }
+  .hero__header, .copy, .investing__text { align-self: center; }
+  .copy { width: auto; max-width: 340px; margin: 32px 24px 0; }
+  .investing__text .copy { zoom: 1; }
+  .investing__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    gap: 0;
+  }
+  .investing__title { margin: 32px 0 0; }
+  .hero__header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 100vw;
+    box-sizing: border-box;
+    padding: 16px 24px 0;
+  }
+  .hero__menu {
+    order: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
+    width: 100%;
+    margin: 16px 0 0;
+  }
+  .hero__eye { margin: 0; }
+  .section .footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: center;
+    gap: 16px;
+    width: auto;
+    height: auto;
+    margin: auto 0 0;
+    padding: 16px 0 24px;
+  }
+  .footer__stores, .footer__socials { margin: 0; }
+  .footer__policy { max-width: 340px; text-align: center; }
+  .copy p br { display: none; }
+  .hero__arrow { display: none; }
 }
